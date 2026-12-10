@@ -1,0 +1,66 @@
+# Python caches & packaging
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+*.whl
+
+# Virtual environments & test caches
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+
+# Secrets & environment configuration (keep public templates)
+.env
+.env.*
+!.env.example
+!.env.template
+!.env.sample
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+secrets.json
+secrets.yaml
+secrets.yml
+credentials.json
+service-account.json
+*.secret
+
+# Local SWI data, SQLite databases & journals
+.swi/
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+
+# Compiled binaries, logs, backups & temp files
+*.exe
+*.dll
+*.so
+*.dylib
+*.o
+*.obj
+*.class
+*.log
+*.bak
+*.tmp
+tmp/
+node_modules/
+
+# IDE & OS metadata
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

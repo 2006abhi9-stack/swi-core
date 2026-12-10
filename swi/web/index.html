@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>Strategic Workspace Intelligence (SWI) — Conscious Suite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+    media="print"
+    onload="this.media='all'"
+  >
+  <link rel="stylesheet" href="/static/styles.css?v=20261209a">
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to workspace intelligence view</a>
+  <div id="live-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Conscious atmospheric starfield & spatial telemetry canvas -->
+  <canvas id="space-backdrop" class="space-backdrop" aria-hidden="true"></canvas>
+
+  <div class="app-frame">
+    <!-- Clean Single-Row Conscious-Style Desktop Header -->
+    <header class="cs-topbar">
+      <div class="cs-topbar-inner">
+        <div class="cs-topbar-left">
+          <a href="#main-content" class="cs-wordmark">
+            <span class="cs-wordmark-dot" aria-hidden="true"></span>
+            <span>Conscious <span class="wordmark-divider" aria-hidden="true">/</span> SWI</span>
+          </a>
+
+          <div class="field-inline">
+            <label for="workspace-select">Workspace</label>
+            <select id="workspace-select" name="workspace_id" aria-describedby="workspace-status-pill">
+              <option value="">No workspace selected</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="cs-topbar-right">
+          <span id="provider-mode-pill" class="badge badge-neutral">Provider: Google Gemini</span>
+
+          <div class="workspace-controls">
+            <button type="button" id="btn-open-workspace-dialog" class="btn primary">Add Folder</button>
+            <button type="button" id="btn-reanalyze" class="btn" disabled>Re-scan &amp; Diff</button>
+            <button type="button" id="btn-open-settings" class="btn">Providers &amp; Privacy</button>
+
+            <div class="cs-menu-anchor">
+              <button
+                type="button"
+                id="btn-header-more"
+                class="btn"
+                aria-haspopup="menu"
+                aria-expanded="false"
+                popovertarget="header-more-menu"
+              >
+                <span>Actions</span>
+                <span aria-hidden="true">▾</span>
+              </button>
+              <div id="header-more-menu" class="cs-menu-popover" popover="auto">
+                <div focusgroup="menu nomemory" aria-labelledby="btn-header-more" class="cs-menu-list">
+                  <button type="button" id="btn-force-analyze" disabled>Full Workspace Rebuild</button>
+                  <hr>
+                  <button type="button" id="btn-toggle-cera-controls" aria-controls="cera-control-drawer" aria-expanded="false">Open Cera Control Centre</button>
+                  <button type="button" id="btn-toggle-hero-compact" aria-expanded="true">Collapse Companion Hero</button>
+                  <button type="button" id="btn-menu-motion">Pause Ambient Motion</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Balanced Presence Hero featuring Prominent Cera & Live Telemetry -->
+    <section id="presence-hero-band" class="swi-hero-band" aria-label="The Strategist Workspace Overview">
+      <div class="swi-hero-grid">
+        <div class="swi-hero-copy">
+          <div class="swi-hero-meta-row">
+            <p class="cs-eyebrow">Meet The Strategist · Built around Cera</p>
+            <div class="swi-hero-badges">
+              <span id="workspace-status-pill" class="badge badge-neutral">Idle</span>
+              <span id="snapshot-version-pill" class="badge badge-neutral cs-mono">Snapshot: —</span>
+              <span id="usage-pill" class="badge badge-neutral cs-mono">Tokens: 0</span>
+            </div>
+          </div>
+
+          <h1 class="cs-display-title swi-hero-title">Strategic Workspace Intelligence</h1>
+          <p class="swi-hero-lead">
+            Cursor-reactive workspace exploration combining cross-folder architecture graphs, versioned snapshot diffs, and source-grounded Gemini synthesis.
+          </p>
+
+          <div id="overview-kpi-grid" class="swi-kpi-grid" aria-live="polite">
+            <div class="swi-kpi-pill">Add or select a workspace folder to begin</div>
+          </div>
+
+          <div class="swi-hero-hints">
+            <span>Cursor guides Cera&apos;s gaze</span>
+            <span aria-hidden="true">·</span>
+            <span>Click glowing core for Agent Controls</span>
+            <span aria-hidden="true">·</span>
+            <span>All claims cite verified source lines</span>
+          </div>
+        </div>
+
+        <div class="swi-hero-stage-col">
+          <div class="cera-stage-shell">
+            <div id="cera-stage-mount"></div>
+            <div class="hero-stage-controls">
+              <button type="button" id="btn-hero-open-drawer" class="btn subtle-sky hero-mini-btn">Cera Mode: Standby</button>
+              <button type="button" id="btn-toggle-ambient-motion" class="btn hero-mini-btn" aria-label="Pause ambient background motion">Pause Motion</button>
+              <button type="button" id="btn-hero-collapse" class="cs-btn-inline" aria-expanded="true">Compact</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main 3-Pane High-Density Workbench -->
+    <div class="app-shell">
+      <aside class="sidebar-panel cs-scroller" aria-label="Workspace Explorer and Analysis Status">
+        <section class="panel-card">
+          <div class="card-header-row">
+            <h2>Analysis Progress</h2>
+          </div>
+          <div class="progress-row">
+            <label for="analysis-progress-bar" class="visually-hidden">Analysis progress</label>
+            <progress id="analysis-progress-bar" value="0" max="100"></progress>
+            <span id="analysis-progress-label" class="muted cs-mono">Ready</span>
+          </div>
+          <ul id="jobs-list" class="compact-list"></ul>
+        </section>
+
+        <section class="panel-card explorer-card">
+          <div class="card-header-row">
+            <h2>File Explorer</h2>
+            <span id="file-counts-label" class="muted cs-mono">0 files</span>
+          </div>
+          <div class="filter-field">
+            <label for="file-filter-input" class="visually-hidden">Filter workspace files</label>
+            <input id="file-filter-input" name="file_filter" type="search" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Filter by path, language, or status...">
+          </div>
+          <ul id="file-tree-list" class="file-list cs-scroller"></ul>
+        </section>
+      </aside>
+
+      <main id="main-content" class="main-panel" tabindex="-1">
+        <nav aria-label="Workspace Intelligence Views">
+          <div id="main-tablist" role="tablist" aria-label="Intelligence Panels" class="tablist">
+            <button type="button" role="tab" id="tab-strategist" aria-selected="true" tabindex="0" data-panel="panel-strategist">Strategist Q&amp;A</button>
+            <button type="button" role="tab" id="tab-architecture" aria-selected="false" tabindex="-1" data-panel="panel-architecture">Architecture</button>
+            <button type="button" role="tab" id="tab-search" aria-selected="false" tabindex="-1" data-panel="panel-search">Knowledge Search</button>
+            <button type="button" role="tab" id="tab-snapshots" aria-selected="false" tabindex="-1" data-panel="panel-snapshots">Snapshots &amp; Diffs</button>
+            <button type="button" role="tab" id="tab-organization" aria-selected="false" tabindex="-1" data-panel="panel-organization">Workspace Organization</button>
+            <button type="button" role="tab" id="tab-diagnostics" aria-selected="false" tabindex="-1" data-panel="panel-diagnostics">Diagnostics</button>
+          </div>
+        </nav>
+
+        <!-- Panel 1: Strategist Q&A -->
+        <section id="panel-strategist" role="tabpanel" aria-labelledby="tab-strategist" class="tab-panel cs-scroller">
+          <div class="panel-inner">
+            <div class="starter-prompts" aria-label="Suggested investigation questions">
+              <button type="button" class="chip" data-question="Explain the overall architecture of this project.">Project architecture</button>
+              <button type="button" class="chip" data-question="Which API routes interact with database tables?">API to DB trace</button>
+              <button type="button" class="chip" data-question="How does the frontend communicate with the backend?">Frontend ↔ Backend</button>
+              <button type="button" class="chip" data-question="Where is authentication implemented?">Where is auth?</button>
+              <button type="button" class="chip" data-question="Which tests verify core functionality?">Test coverage</button>
+              <button type="button" class="chip" data-question="Is the documentation consistent with the implementation?">Doc consistency</button>
+            </div>
+
+            <form id="qa-form" class="qa-form">
+              <div class="card-header-row">
+                <label for="qa-input">Ask The Strategist (Inspect Mode · Deterministic SWI)</label>
+                <span class="badge badge-verified">Inspect Mode · Zero Auto-LLM</span>
+              </div>
+              <p class="muted small">Runs local AST, dependency, and graph inspection first. External Gemini is never called automatically unless you click &ldquo;Explain with Gemini&rdquo;.</p>
+              <div class="qa-input-row">
+                <textarea id="qa-input" name="question" rows="2" required placeholder="Ask about architecture, callers, API flows, DB models, tests, or doc drift..."></textarea>
+                <button type="submit" id="qa-submit-btn" class="btn primary">Investigate</button>
+              </div>
+            </form>
+
+            <div id="qa-results" class="qa-results">
+              <p class="empty-state">Select or add a local workspace folder, then ask a question to inspect evidence-backed knowledge.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Panel 2: Architecture & Logical Modules -->
+        <section id="panel-architecture" role="tabpanel" aria-labelledby="tab-architecture" class="tab-panel cs-scroller" hidden>
+          <div class="panel-inner">
+            <div id="architecture-content">
+              <p class="empty-state">No workspace architecture analyzed yet.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Panel 3: Hybrid Knowledge Search -->
+        <section id="panel-search" role="tabpanel" aria-labelledby="tab-search" class="tab-panel cs-scroller" hidden>
+          <div class="panel-inner">
+            <search>
+              <form id="search-form" class="search-form">
+                <label for="knowledge-search-input">Search symbols, semantic chunks, documents, and claims</label>
+                <div class="search-row">
+                  <input id="knowledge-search-input" name="q" type="search" required autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="e.g. authenticate_user, /api/login, users table...">
+                  <button type="submit" class="btn primary">Search</button>
+                </div>
+              </form>
+            </search>
+            <div id="search-results">
+              <p class="empty-state">Enter a symbol name, route, concept, or file topic to run hybrid FTS5 + vector retrieval.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Panel 4: Snapshots & Knowledge Difference Reports -->
+        <section id="panel-snapshots" role="tabpanel" aria-labelledby="tab-snapshots" class="tab-panel cs-scroller" hidden>
+          <div class="panel-inner">
+            <div id="snapshots-content">
+              <p class="empty-state">No snapshots recorded yet.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Panel 5: Workspace Organization Intelligence -->
+        <section id="panel-organization" role="tabpanel" aria-labelledby="tab-organization" class="tab-panel cs-scroller" hidden>
+          <div class="panel-inner">
+            <div id="organization-content">
+              <p class="empty-state">Select a scanned workspace to run Workspace Organization analysis.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Panel 6: Diagnostics, Warnings, Excluded & Unsupported Files -->
+        <section id="panel-diagnostics" role="tabpanel" aria-labelledby="tab-diagnostics" class="tab-panel cs-scroller" hidden>
+          <div class="panel-inner">
+            <div id="diagnostics-content">
+              <p class="empty-state">No diagnostics available yet.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <aside class="inspector-panel" aria-label="Evidence Inspector">
+        <div class="card-header-row">
+          <h2 id="evidence-viewer-title">Evidence Inspector</h2>
+          <span id="evidence-location-badge" class="badge badge-neutral cs-mono">Select a file or citation</span>
+        </div>
+        <div id="evidence-symbol-summary" class="inspector-meta"></div>
+        <pre id="evidence-code-pre" class="cs-scroller" role="region" aria-labelledby="evidence-viewer-title" tabindex="0"><code id="evidence-code-block">Click any file in the Explorer or any Evidence Reference in an answer to inspect verified source lines.</code></pre>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Conscious Cera Control Centre Overlay Drawer + Mobile Scrim -->
+  <div id="cera-drawer-backdrop" class="cera-drawer-backdrop" hidden></div>
+  <aside id="cera-control-drawer" class="cera-drawer cs-scroller" aria-label="Cera Control Centre" hidden></aside>
+
+  <!-- Native Modal Dialog: Select Local Folder -->
+  <dialog id="workspace-dialog" aria-labelledby="ws-dialog-title" closedby="any">
+    <form method="dialog" class="dialog-header">
+      <h2 id="ws-dialog-title">Select Local Workspace Folder</h2>
+      <button type="submit" value="cancel" class="btn" aria-label="Close folder selection dialog">Close</button>
+    </form>
+    <form id="register-workspace-form" class="dialog-body">
+      <div class="form-field">
+        <label for="ws-path-input">Local folder path</label>
+        <div class="search-row">
+          <input id="ws-path-input" name="workspace_path" type="text" required autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="e.g. X:\my-project">
+          <button type="button" id="btn-browse-up" class="btn">Up</button>
+          <button type="button" id="btn-browse-refresh" class="btn">Browse</button>
+        </div>
+      </div>
+      <div class="form-field">
+        <label for="ws-name-input">Display name (optional)</label>
+        <input id="ws-name-input" name="workspace_name" type="text" placeholder="Auto-detected from folder name">
+      </div>
+      <div class="browser-box">
+        <p class="muted cs-mono" id="browser-current-path">Browse local folders:</p>
+        <ul id="dir-browser-list" class="dir-list cs-scroller"></ul>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" id="btn-cancel-ws-dialog" class="btn">Cancel</button>
+        <button type="submit" class="btn primary">Select &amp; Analyze Workspace</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Native Modal Dialog: Model Providers & Privacy Boundary -->
+  <dialog id="settings-dialog" aria-labelledby="settings-dialog-title" closedby="any">
+    <form method="dialog" class="dialog-header">
+      <h2 id="settings-dialog-title">Model Providers &amp; Privacy Settings</h2>
+      <button type="submit" value="cancel" class="btn" aria-label="Close settings dialog">Close</button>
+    </form>
+    <form id="settings-form" class="dialog-body">
+      <div class="form-field">
+        <label for="provider-default-select">Default LLM Provider</label>
+        <select id="provider-default-select" name="default_provider">
+          <option value="gemini">Google Gemini (Default)</option>
+          <option value="ollama">Ollama (Local Optional)</option>
+          <option value="none">None (Deterministic + Local Hybrid Retrieval only)</option>
+          <option value="openai">OpenAI</option>
+          <option value="anthropic">Anthropic</option>
+          <option value="openai_compatible">OpenAI-Compatible Endpoint</option>
+        </select>
+      </div>
+
+      <div class="form-grid-2">
+        <div class="form-field">
+          <label for="qa-model-input">Q&amp;A Synthesis Model</label>
+          <span id="qa-model-help" class="muted small">Leave blank for default (gemini-3.8-flash or qwen3:4b).</span>
+          <input id="qa-model-input" name="qa_model" type="text" aria-describedby="qa-model-help" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="e.g. gemini-3.8-flash, gemini-4-argon, qwen3:4b">
+        </div>
+        <div class="form-field">
+          <label for="enrich-model-input">Background Enrichment Model</label>
+          <span id="enrich-model-help" class="muted small">Leave blank to use default reasoning model.</span>
+          <input id="enrich-model-input" name="enrich_model" type="text" aria-describedby="enrich-model-help" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="e.g. gemini-3.8-flash (optional override)">
+        </div>
+      </div>
+
+      <div class="form-grid-2">
+        <div class="form-field">
+          <label for="explain-provider-select">Explain Mode Provider (Separate from Inspect/Q&amp;A)</label>
+          <select id="explain-provider-select" name="explain_provider">
+            <option value="gemini">Google Gemini (Default)</option>
+            <option value="none">Disabled</option>
+            <option value="ollama">Ollama (Local Optional)</option>
+            <option value="openai">OpenAI</option>
+            <option value="anthropic">Anthropic</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="explain-model-input">Explain Mode Model</label>
+          <span id="explain-model-help" class="muted small">Default: gemini-3.5-flash-lite (fast). Higher-capability option: gemini-3.8-flash.</span>
+          <input id="explain-model-input" name="explain_model" type="text" list="explain-model-options" aria-describedby="explain-model-help" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="gemini-3.5-flash-lite">
+          <datalist id="explain-model-options">
+            <option value="gemini-3.5-flash-lite">Fast Default (gemini-3.5-flash-lite)</option>
+            <option value="gemini-3.8-flash">Higher Capability (gemini-3.8-flash)</option>
+          </datalist>
+        </div>
+      </div>
+
+      <div class="form-grid-2">
+        <div class="form-field">
+          <label for="gemini-thinking-select">Gemini Thinking Level</label>
+          <select id="gemini-thinking-select" name="gemini_thinking_level">
+            <option value="low">Low (Default, fast structured reasoning)</option>
+            <option value="minimal">Minimal (Lowest latency)</option>
+            <option value="medium">Medium (Deeper synthesis)</option>
+            <option value="high">High (Complex multi-file investigations)</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="embedding-provider-select">Semantic Embedding Provider</label>
+          <select id="embedding-provider-select" name="embedding_provider">
+            <option value="none">Local Deterministic Vector (Default, zero API cost)</option>
+            <option value="gemini">Google Gemini Embeddings (gemini-embedding-001)</option>
+            <option value="ollama">Ollama Local Embeddings (nomic-embed-text)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="embedding-model-input">Embedding Model</label>
+        <input id="embedding-model-input" name="embedding_model" type="text" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="e.g. gemini-embedding-001 or nomic-embed-text (blank = default)">
+      </div>
+
+      <div class="form-grid-2">
+        <div class="form-field">
+          <label for="api-key-provider-select">Set Runtime API Key for Provider</label>
+          <select id="api-key-provider-select" name="api_key_provider">
+            <option value="gemini">Gemini (GEMINI_API_KEY)</option>
+            <option value="openai">OpenAI (OPENAI_API_KEY)</option>
+            <option value="anthropic">Anthropic (ANTHROPIC_API_KEY)</option>
+            <option value="openai_compatible">OpenAI-Compatible</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="api-key-value-input">Runtime API Key (memory only, never saved to DB)</label>
+          <input id="api-key-value-input" name="runtime_api_key" type="password" autocomplete="off" placeholder="Leave blank to keep existing">
+        </div>
+      </div>
+
+      <div id="key-status-summary" class="muted cs-mono"></div>
+
+      <div class="form-grid-2">
+        <div class="form-field checkbox-field">
+          <input id="privacy-external-check" name="allow_external" type="checkbox" checked>
+          <label for="privacy-external-check">Allow sending minimized snippets to configured external LLMs</label>
+        </div>
+        <div class="form-field">
+          <label for="privacy-max-chars-input">Max Context Chars per LLM Call</label>
+          <input id="privacy-max-chars-input" name="max_chars" type="number" min="1000" max="100000" value="24000">
+        </div>
+      </div>
+
+      <div class="dialog-actions">
+        <button type="button" id="btn-cancel-settings" class="btn">Cancel</button>
+        <button type="submit" class="btn primary">Save Provider Settings</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Native Modal Confirmation Dialog: Explicit Organization Approval or Rollback -->
+  <dialog id="org-confirm-dialog" aria-labelledby="org-confirm-title" closedby="closerequest">
+    <form method="dialog" class="dialog-body">
+      <div class="dialog-header">
+        <h1 id="org-confirm-title">Confirm Workspace Organization Action</h1>
+      </div>
+      <p id="org-confirm-summary" class="small"></p>
+      <p id="org-confirm-notice" class="muted small"></p>
+      <div class="dialog-actions">
+        <button type="submit" value="cancel" id="btn-org-confirm-cancel" class="btn" autofocus>Cancel</button>
+        <button type="submit" value="confirm" id="btn-org-confirm-proceed" class="btn primary">Confirm &amp; Execute</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="/static/app.js?v=20261209a"></script>
+</body>
+</html>

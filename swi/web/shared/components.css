@@ -1,0 +1,606 @@
+/**
+ * Shared Conscious + SWI UI Component Styles
+ * Composable glassmorphic surfaces, typography, segmented controls, popup menus, tabs, badges, and dialogs.
+ */
+@layer components {
+  .cs-topbar {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 40;
+    background: var(--cs-bg-header);
+    border-block-end: 1px solid var(--cs-border-sky-faint);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .cs-topbar-inner {
+    max-inline-size: 1680px;
+    margin-inline: auto;
+    min-block-size: 4rem;
+    padding-block: 0.55rem;
+    padding-inline: clamp(1rem, 2vw, 2rem);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: safe center;
+    justify-content: space-between;
+    gap: 0.65rem 1rem;
+  }
+
+  .cs-wordmark {
+    font-family: var(--cs-font-display);
+    font-size: 1.22rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--cs-text-strong);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .cs-wordmark-dot {
+    inline-size: 0.55rem;
+    block-size: 0.55rem;
+    border-radius: 999px;
+    background: var(--cs-accent-cyan);
+    box-shadow: 0 0 12px var(--cs-accent-cyan), 0 0 22px rgba(37, 99, 235, 0.75);
+    flex-shrink: 0;
+  }
+
+  .cs-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: rgba(56, 189, 248, 0.94);
+  }
+
+  .cs-display-title {
+    font-family: var(--cs-font-display);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    color: var(--cs-text-strong);
+    text-wrap: balance;
+  }
+
+  .cs-mono {
+    font-family: var(--cs-font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Surfaces & Cards */
+  .cs-card,
+  .section-card,
+  .answer-card {
+    background: var(--cs-bg-surface);
+    border: 1px solid var(--cs-border-subtle);
+    border-radius: var(--cs-radius-lg);
+    padding: 0.95rem 1.05rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    box-shadow: var(--cs-shadow-card);
+    transition: border-color 150ms var(--cs-ease-out);
+  }
+
+  .cs-card:hover,
+  .section-card:hover,
+  .answer-card:hover {
+    border-color: var(--cs-border-sky);
+  }
+
+  .cs-well,
+  .panel-card {
+    background: rgba(10, 17, 32, 0.78);
+    border: 1px solid var(--cs-border-faint);
+    border-radius: var(--cs-radius-md);
+    padding: 0.7rem 0.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  /* Buttons */
+  .btn,
+  .cs-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-block-size: 2.2rem;
+    min-inline-size: 2.2rem;
+    padding-block: 0.38rem;
+    padding-inline: 0.85rem;
+    border-radius: var(--cs-radius-md);
+    border: 1px solid var(--cs-border-subtle);
+    background: var(--cs-bg-well);
+    color: var(--cs-text-primary);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color 150ms var(--cs-ease-out),
+      border-color 150ms var(--cs-ease-out),
+      color 150ms var(--cs-ease-out);
+  }
+
+  .btn:hover:not(:disabled),
+  .cs-btn:hover:not(:disabled) {
+    border-color: var(--cs-border-sky-strong);
+    color: var(--cs-text-strong);
+    background: rgba(15, 29, 54, 0.95);
+  }
+
+  .btn:disabled,
+  .cs-btn:disabled {
+    opacity: 0.48;
+    cursor: not-allowed;
+  }
+
+  .btn.primary,
+  .cs-btn-primary {
+    background: var(--cs-accent-cobalt);
+    border-color: var(--cs-accent-cobalt);
+    color: var(--cs-text-strong);
+  }
+
+  .btn.primary:hover:not(:disabled),
+  .cs-btn-primary:hover:not(:disabled) {
+    background: var(--cs-accent-cobalt-hover);
+    border-color: var(--cs-accent-cobalt-hover);
+  }
+
+  .btn.subtle-sky {
+    border-color: var(--cs-border-sky);
+    background: rgba(56, 189, 248, 0.1);
+    color: var(--cs-accent-ice);
+  }
+
+  .btn.subtle-sky:hover:not(:disabled) {
+    border-color: var(--cs-border-sky-strong);
+    background: rgba(56, 189, 248, 0.18);
+  }
+
+  .btn[aria-expanded="true"] {
+    border-color: var(--cs-border-sky-strong);
+    background: rgba(37, 99, 235, 0.2);
+    color: var(--cs-text-strong);
+  }
+
+  /* Popup Actions Menu (Popover API + CSS Anchor Positioning) */
+  .cs-menu-anchor {
+    position: relative;
+    display: inline-flex;
+  }
+
+  .cs-menu-popover {
+    margin: 0;
+    padding: 0.35rem;
+    min-inline-size: 220px;
+    border-radius: var(--cs-radius-lg);
+    border: 1px solid var(--cs-border-sky);
+    background: var(--cs-bg-header);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    color: var(--cs-text-primary);
+    box-shadow: var(--cs-shadow-modal);
+  }
+
+  @supports (position-area: block-end) {
+    .cs-menu-popover:has(> [focusgroup~="menu"]) {
+      position-area: block-end span-inline-start;
+      position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+      inset: auto;
+      margin-block-start: 0.4rem;
+    }
+  }
+
+  @supports not (position-area: block-end) {
+    .cs-menu-popover {
+      position: fixed;
+      inset: auto;
+      margin: 0;
+    }
+  }
+
+  .cs-menu-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.18rem;
+  }
+
+  .cs-menu-list > button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    inline-size: 100%;
+    text-align: start;
+    min-block-size: 2.15rem;
+    padding: 0.4rem 0.7rem;
+    border: 1px solid transparent;
+    border-radius: var(--cs-radius-md);
+    background: transparent;
+    color: var(--cs-text-primary);
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 120ms var(--cs-ease-out), color 120ms var(--cs-ease-out);
+  }
+
+  .cs-menu-list > button:hover:not(:disabled) {
+    background: rgba(37, 99, 235, 0.2);
+    color: var(--cs-text-strong);
+  }
+
+  .cs-menu-list > button:disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+  }
+
+  .cs-menu-list > hr {
+    margin: 0.25rem 0.35rem;
+    border: none;
+    border-block-start: 1px solid var(--cs-border-faint);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .cs-menu-popover:has(> [focusgroup~="menu"]) {
+      opacity: 0;
+      transition: opacity, translate, display, overlay;
+      transition-duration: 0.14s;
+      transition-behavior: allow-discrete;
+    }
+    @supports selector(:popover-open) {
+      .cs-menu-popover:has(> [focusgroup~="menu"]) {
+        translate: 0 -0.25rem;
+      }
+      .cs-menu-popover:has(> [focusgroup~="menu"]):popover-open {
+        opacity: 1;
+        translate: 0 0;
+        transition-duration: 0.1s;
+        @starting-style {
+          opacity: 0;
+          translate: 0 -0.25rem;
+        }
+      }
+    }
+  }
+
+  /* Segmented Control (matching Conscious Mode & Motion bars) */
+  .cs-segmented {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    border-radius: var(--cs-radius-md);
+    border: 1px solid var(--cs-border-faint);
+    background: var(--cs-bg-well);
+  }
+
+  .cs-segmented button {
+    min-block-size: 2rem;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    padding: 0.28rem 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--cs-text-muted);
+    background: transparent;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 150ms var(--cs-ease-out), color 150ms var(--cs-ease-out);
+  }
+
+  .cs-segmented button:hover:not([aria-pressed="true"]) {
+    color: var(--cs-text-primary);
+    background: var(--cs-bg-hover);
+  }
+
+  .cs-segmented button[aria-pressed="true"] {
+    background: var(--cs-accent-cobalt);
+    color: var(--cs-text-strong);
+  }
+
+  /* Form Controls */
+  input[type="text"],
+  input[type="search"],
+  input[type="password"],
+  input[type="number"],
+  select,
+  textarea {
+    background: var(--cs-bg-void);
+    color: var(--cs-text-primary);
+    border: 1px solid var(--cs-border-subtle);
+    border-radius: var(--cs-radius-md);
+    padding-block: 0.42rem;
+    padding-inline: 0.65rem;
+    min-block-size: 2.2rem;
+    inline-size: 100%;
+    transition: border-color 150ms var(--cs-ease-out);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--cs-text-subtle);
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus {
+    border-color: var(--cs-accent-cyan);
+  }
+
+  textarea {
+    overscroll-behavior-y: auto;
+  }
+
+  /* Range Slider matching Conscious index.css */
+  input[type="range"].agent-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    block-size: 4px;
+    min-block-size: unset;
+    padding: 0;
+    border: none;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.22);
+  }
+
+  input[type="range"].agent-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    inline-size: 14px;
+    block-size: 14px;
+    border-radius: 999px;
+    background: var(--cs-accent-cyan);
+    border: 2px solid var(--cs-bg-void);
+    cursor: pointer;
+  }
+
+  /* Badges & Pills */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding-block: 0.16rem;
+    padding-inline: 0.55rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    border: 1px solid var(--cs-border-subtle);
+    background: rgba(10, 17, 32, 0.72);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .badge-verified {
+    color: var(--cs-ok);
+    background: var(--cs-ok-bg);
+    border-color: rgba(52, 211, 153, 0.32);
+  }
+
+  .badge-inferred {
+    color: var(--cs-info);
+    background: var(--cs-info-bg);
+    border-color: rgba(56, 189, 248, 0.35);
+  }
+
+  .badge-unknown,
+  .badge-warn {
+    color: var(--cs-warn);
+    background: var(--cs-warn-bg);
+    border-color: rgba(251, 191, 36, 0.35);
+  }
+
+  .badge-outdated,
+  .badge-error {
+    color: var(--cs-err);
+    background: var(--cs-err-bg);
+    border-color: rgba(251, 113, 133, 0.35);
+  }
+
+  .badge-neutral {
+    color: var(--cs-text-muted);
+    border-color: var(--cs-border-subtle);
+  }
+
+  /* Chips & Evidence Citations */
+  .chip {
+    min-block-size: 2rem;
+    padding-block: 0.25rem;
+    padding-inline: 0.75rem;
+    border-radius: 999px;
+    border: 1px solid var(--cs-border-subtle);
+    background: var(--cs-bg-well);
+    color: var(--cs-text-secondary);
+    cursor: pointer;
+    font-size: 0.78rem;
+    transition: border-color 150ms var(--cs-ease-out), color 150ms var(--cs-ease-out), background-color 150ms var(--cs-ease-out);
+  }
+
+  .chip:hover {
+    border-color: var(--cs-border-sky-strong);
+    color: var(--cs-accent-ice-bright);
+    background: rgba(37, 99, 235, 0.16);
+  }
+
+  .evidence-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .evidence-btn {
+    min-block-size: 1.85rem;
+    padding-block: 0.18rem;
+    padding-inline: 0.55rem;
+    font-family: var(--cs-font-mono);
+    font-size: 0.74rem;
+    border: 1px solid rgba(56, 189, 248, 0.34);
+    border-radius: var(--cs-radius-sm);
+    background: rgba(37, 99, 235, 0.1);
+    color: var(--cs-accent-ice);
+    cursor: pointer;
+    transition: background-color 150ms var(--cs-ease-out), border-color 150ms var(--cs-ease-out);
+  }
+
+  .evidence-btn:hover {
+    border-color: var(--cs-accent-cyan);
+    background: rgba(56, 189, 248, 0.2);
+    color: var(--cs-text-strong);
+  }
+
+  /* Accessible Single-Row Tablist */
+  .tablist {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-y: auto;
+    gap: 0.15rem;
+    padding-inline: 0.75rem;
+    background: rgba(4, 7, 14, 0.78);
+    border-block-end: 1px solid var(--cs-border-sky-faint);
+  }
+
+  [role="tab"] {
+    flex: none;
+    position: relative;
+    background: transparent;
+    border: none;
+    padding-block: 0.68rem;
+    padding-inline: 0.75rem;
+    min-block-size: 2.5rem;
+    cursor: pointer;
+    font-family: var(--cs-font-display);
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--cs-text-muted);
+    white-space: nowrap;
+    transition: color 150ms var(--cs-ease-out);
+  }
+
+  [role="tab"]:hover {
+    color: var(--cs-text-primary);
+  }
+
+  [role="tab"][aria-selected="true"] {
+    color: var(--cs-accent-cyan);
+  }
+
+  [role="tab"][aria-selected="true"]::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    border-block-end: 3px solid var(--cs-accent-cyan);
+  }
+
+  /* Details / Disclosures & Tables */
+  details {
+    border: 1px solid var(--cs-border-faint);
+    border-radius: var(--cs-radius-md);
+    padding: 0.55rem 0.75rem;
+    background: rgba(10, 17, 32, 0.6);
+  }
+
+  summary {
+    cursor: pointer;
+    font-weight: 600;
+    min-block-size: 1.75rem;
+    color: var(--cs-text-primary);
+  }
+
+  table {
+    inline-size: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+  }
+
+  th {
+    text-align: start;
+    padding: 0.5rem 0.6rem;
+    border-block-end: 1px solid var(--cs-border-sky-faint);
+    color: var(--cs-accent-sky);
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  td {
+    text-align: start;
+    padding: 0.5rem 0.6rem;
+    border-block-end: 1px solid var(--cs-border-faint);
+    vertical-align: top;
+    color: var(--cs-text-secondary);
+  }
+
+  /* Modal Dialogs matching Conscious WorkspaceConnectionsModal */
+  dialog {
+    border: 1px solid var(--cs-border-sky);
+    border-radius: var(--cs-radius-xl);
+    padding: 0;
+    inline-size: min(680px, 94vw);
+    max-block-size: 88dvh;
+    background: var(--cs-bg-elevated);
+    color: var(--cs-text-primary);
+    box-shadow: var(--cs-shadow-modal);
+  }
+
+  dialog::backdrop {
+    background: rgba(2, 5, 14, 0.78);
+    backdrop-filter: blur(4px);
+  }
+
+  .dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.25rem;
+    border-block-end: 1px solid var(--cs-border-faint);
+    background: rgba(4, 7, 14, 0.55);
+  }
+
+  .dialog-header h2 {
+    font-family: var(--cs-font-display);
+    font-size: 1.08rem;
+    font-weight: 600;
+    color: var(--cs-text-strong);
+  }
+
+  .dialog-body {
+    padding: 1.15rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.6rem;
+    padding-block-start: 0.45rem;
+  }
+
+  @supports not (scrollbar-color: auto) {
+    .cs-scroller::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+    .cs-scroller::-webkit-scrollbar-thumb {
+      background: var(--cs-scrollbar-thumb);
+      border-radius: 999px;
+    }
+    .cs-scroller::-webkit-scrollbar-track {
+      background: var(--cs-scrollbar-track);
+    }
+  }
+}

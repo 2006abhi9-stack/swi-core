@@ -1,0 +1,69 @@
+/**
+ * Shared Conscious + SWI Design Tokens
+ * Extracted from Conscious visual specification (#04070E obsidian/cobalt system)
+ * so both apps share one consistent visual language.
+ */
+@layer theme {
+  :root {
+    /* Background & Surface Hierarchy */
+    --cs-bg-void: #04070e;
+    --cs-bg-elevated: #081022;
+    --cs-bg-surface: rgba(7, 12, 23, 0.82);
+    --cs-bg-surface-solid: #070c17;
+    --cs-bg-well: #0a1120;
+    --cs-bg-header: rgba(4, 7, 14, 0.92);
+    --cs-bg-hover: rgba(255, 255, 255, 0.045);
+
+    /* Accent Spectrum (Cobalt + Electric Sky Cyan) */
+    --cs-accent-cobalt: #2563eb;
+    --cs-accent-cobalt-hover: #1d4ed8;
+    --cs-accent-cyan: #38bdf8;
+    --cs-accent-sky: #60a5fa;
+    --cs-accent-ice: #bae6fd;
+    --cs-accent-ice-bright: #e0f2fe;
+
+    /* Text & Ink Hierarchy */
+    --cs-text-strong: #ffffff;
+    --cs-text-primary: #e6eef8;
+    --cs-text-secondary: rgba(203, 213, 225, 0.92);
+    --cs-text-muted: #94a3b8;
+    --cs-text-subtle: #64748b;
+
+    /* Borders & Glows */
+    --cs-border-faint: rgba(255, 255, 255, 0.06);
+    --cs-border-subtle: rgba(255, 255, 255, 0.10);
+    --cs-border-sky-faint: rgba(56, 189, 248, 0.14);
+    --cs-border-sky: rgba(56, 189, 248, 0.22);
+    --cs-border-sky-strong: rgba(56, 189, 248, 0.42);
+    --cs-shadow-modal: 0 18px 48px rgba(2, 6, 18, 0.85);
+    --cs-shadow-card: 0 8px 28px rgba(2, 6, 18, 0.55);
+
+    /* Epistemic & Operational Status Colors */
+    --cs-ok: #34d399;
+    --cs-ok-bg: rgba(16, 185, 129, 0.12);
+    --cs-info: #38bdf8;
+    --cs-info-bg: rgba(56, 189, 248, 0.12);
+    --cs-warn: #fbbf24;
+    --cs-warn-bg: rgba(245, 158, 11, 0.12);
+    --cs-err: #fb7185;
+    --cs-err-bg: rgba(244, 63, 94, 0.13);
+
+    /* Typography */
+    --cs-font-display: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --cs-font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --cs-font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+
+    /* Motion & Radii */
+    --cs-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --cs-radius-sm: 6px;
+    --cs-radius-md: 8px;
+    --cs-radius-lg: 12px;
+    --cs-radius-xl: 16px;
+    --cs-scrollbar-track: #070c17;
+    --cs-scrollbar-thumb: rgba(96, 165, 250, 0.35);
+
+    color-scheme: dark;
+    accent-color: var(--cs-accent-cyan);
+    scrollbar-color: var(--cs-scrollbar-thumb) var(--cs-scrollbar-track);
+  }
+}
